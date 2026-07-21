@@ -17,10 +17,14 @@ const storage = multer.diskStorage({
 // Allow only PDF files
 const fileFilter = (req, file, cb) => {
 
-    if (file.mimetype === "application/pdf") {
+    if (file.mimetype === "application/pdf" || 
+        file.mimetype === "image/jpeg" ||
+         file.mimetype === "image/png") {
+
+     
         cb(null, true);
     } else {
-        cb(new Error("Only PDF files are allowed"), false);
+        cb(new Error("Only PDF, JPG and PNG files are allowed"), false);
     }
 
 };
