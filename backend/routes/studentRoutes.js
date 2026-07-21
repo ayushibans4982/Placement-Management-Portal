@@ -2,12 +2,13 @@ const express = require("express");
 
 const router = express.Router();
 const authMiddleware = require("../middleware/authMiddleware");
-
+const upload = require("../middleware/uploadMiddleware");
 const {
     registerStudent,
     loginStudent,
     getStudentProfile,
-    updateStudentProfile
+    updateStudentProfile,
+    uploadResume
 }  = require("../controllers/studentController");
 
 
@@ -21,5 +22,11 @@ router.post("/login", loginStudent);
 router.get("/profile", authMiddleware, getStudentProfile);
 // Update Student Profile (Protected)
 router.put("/profile", authMiddleware, updateStudentProfile);
+// Upload Resume (Protected)
+router.post(
+    "/upload-resume",
+     authMiddleware, 
+     upload.single("resume"), 
+     uploadResume);
 
 module.exports = router;

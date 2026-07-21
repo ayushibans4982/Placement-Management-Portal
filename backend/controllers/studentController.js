@@ -180,9 +180,41 @@ const updateStudentProfile = async (req, res) => {
     }
 
 };
+// Upload Resume
+const uploadResume = async (req, res) => {
+
+    try {
+
+        if (!req.file) {
+            return res.status(400).json({
+                message: "Please upload a PDF resume"
+            });
+        }
+
+        const student = await Student.findById(req.student.id);
+
+        student.resume = req.file.filename;
+
+        await student.save();
+
+        res.status(200).json({
+            message: "Resume uploaded successfully",
+            resume: student.resume
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message
+        });
+
+    }
+
+};
 module.exports = {
     registerStudent,
     loginStudent,
     getStudentProfile,
-    updateStudentProfile
+    updateStudentProfile,
+    uploadResume
 };
