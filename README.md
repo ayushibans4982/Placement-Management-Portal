@@ -135,16 +135,27 @@ JWT_SECRET=Your_JWT_Secret
 ---
 
 ## Screenshots
+## 📸 Screenshots
 
-(Add screenshots here before submission)
+Screenshots will be added after the project is fully completed.
 
-- Home Page
-- Student Dashboard
-- Company Dashboard
-- Jobs Page
-- Student Profile
-- Company Profile
-- Applicants Page
+The following screenshots will be included:
+
+- 🏠 Home Page
+- 👨‍🎓 Student Login
+- 📝 Student Registration
+- 👤 Student Dashboard
+- 💼 Available Jobs
+- 📄 Student Profile
+- 📋 My Applications
+- 🏢 Company Login
+- 🏢 Company Registration
+- 🏢 Company Dashboard
+- ➕ Post Job
+- 📂 My Jobs
+- 👥 Applicants Page
+- 🏢 Company Profile
+- 🌐 Companies Page
 
 ---
 

@@ -8,7 +8,8 @@ const {
     applyJob,
     getMyApplications,
     getApplicants,
-    updateApplicationStatus
+    updateApplicationStatus,
+    getStudentStats
 } = require("../controllers/applicationController");
 
 // Student Apply for Job
@@ -41,6 +42,13 @@ router.put(
     "/status/:applicationId",
     companyAuthMiddleware,
     updateApplicationStatus
+);
+
+// Student - View Dashboard Statistics
+router.get(
+    "/student-stats",
+    authMiddleware,
+    getStudentStats
 );
 
 module.exports = router;

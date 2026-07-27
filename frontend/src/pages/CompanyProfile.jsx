@@ -29,7 +29,9 @@ function CompanyProfile() {
             setCompany(response.data.company);
 
         } catch (error) {
+
             alert(error.response?.data?.message);
+
         }
 
     };
@@ -60,10 +62,13 @@ function CompanyProfile() {
             );
 
             alert(response.data.message);
+
             setIsEditing(false);
 
         } catch (error) {
+
             alert(error.response?.data?.message);
+
         }
 
     };
@@ -80,6 +85,7 @@ function CompanyProfile() {
             const token = localStorage.getItem("companyToken");
 
             const formData = new FormData();
+
             formData.append("logo", logo);
 
             const response = await API.post(
@@ -94,6 +100,7 @@ function CompanyProfile() {
             );
 
             alert(response.data.message);
+
             fetchProfile();
 
         } catch (error) {
@@ -112,11 +119,26 @@ function CompanyProfile() {
 
                 <div className="card-body">
 
-                    <h2 className="mb-4">
+                    <h2 className="mb-4 text-center">
                         Company Profile
                     </h2>
 
+                    {company.logo && (
+                        <div className="text-center mb-4">
+
+                            <img
+                                src={`http://localhost:3000/uploads/${company.logo}`}
+                                alt="Company Logo"
+                                className="rounded-circle border shadow"
+                                width="150"
+                                height="150"
+                            />
+
+                        </div>
+                    )}
+
                     <div className="mb-3">
+
                         <label>Company Name</label>
 
                         <input
@@ -126,9 +148,11 @@ function CompanyProfile() {
                             onChange={handleChange}
                             disabled={!isEditing}
                         />
+
                     </div>
 
                     <div className="mb-3">
+
                         <label>Website</label>
 
                         <input
@@ -138,9 +162,11 @@ function CompanyProfile() {
                             onChange={handleChange}
                             disabled={!isEditing}
                         />
+
                     </div>
 
                     <div className="mb-3">
+
                         <label>Location</label>
 
                         <input
@@ -150,9 +176,11 @@ function CompanyProfile() {
                             onChange={handleChange}
                             disabled={!isEditing}
                         />
+
                     </div>
 
                     <div className="mb-3">
+
                         <label>Description</label>
 
                         <textarea
@@ -163,22 +191,27 @@ function CompanyProfile() {
                             onChange={handleChange}
                             disabled={!isEditing}
                         />
+
                     </div>
 
                     {!isEditing ? (
+
                         <button
                             className="btn btn-primary me-2"
                             onClick={() => setIsEditing(true)}
                         >
                             Edit Profile
                         </button>
+
                     ) : (
+
                         <button
                             className="btn btn-success me-2"
                             onClick={handleUpdate}
                         >
                             Save Changes
                         </button>
+
                     )}
 
                     <hr />
@@ -187,6 +220,7 @@ function CompanyProfile() {
 
                     <input
                         type="file"
+                        accept="image/*"
                         className="form-control mb-3"
                         onChange={(e) => setLogo(e.target.files[0])}
                     />

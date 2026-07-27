@@ -146,10 +146,54 @@ const updateApplicationStatus = async (req, res) => {
     }
 
 };
+// Student Dashboard Statistics
+const getStudentStats = async (req, res) => {
+
+    try {
+        console.log("Logged in Student ID:", req.student.id);
+
+        const studentId = req.student.id;
+
+        const totalApplications = await Application.countDocuments({
+            student: studentId
+        });
+
+        const pending = await Application.countDocuments({
+            student: studentId,
+            status: "Pending"
+        });
+
+        const selected = await Application.countDocuments({
+            student: studentId,
+            status: "Selected"
+        });
+
+        const rejected = await Application.countDocuments({
+            student: studentId,
+            status: "Rejected"
+        });
+
+        res.status(200).json({
+            totalApplications,
+            pending,
+            selected,
+            rejected
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message
+        });
+
+    }
+
+};
 
 module.exports = {
     applyJob,
     getMyApplications,
     getApplicants,
+    getStudentStats,
     updateApplicationStatus
 };

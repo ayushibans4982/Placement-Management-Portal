@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import API from "../services/api";
 
 function CompanyRegister() {
+
+    const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
         companyName: "",
@@ -34,14 +37,7 @@ function CompanyRegister() {
 
             alert(response.data.message);
 
-            setFormData({
-                companyName: "",
-                email: "",
-                password: "",
-                website: "",
-                location: "",
-                description: ""
-            });
+            navigate("/company-login");
 
         } catch (error) {
 
@@ -81,6 +77,7 @@ function CompanyRegister() {
                                         type="text"
                                         className="form-control"
                                         name="companyName"
+                                        placeholder="Google"
                                         value={formData.companyName}
                                         onChange={handleChange}
                                         required
@@ -96,6 +93,7 @@ function CompanyRegister() {
                                         type="email"
                                         className="form-control"
                                         name="email"
+                                        placeholder="company@gmail.com"
                                         value={formData.email}
                                         onChange={handleChange}
                                         required
@@ -111,6 +109,7 @@ function CompanyRegister() {
                                         type="password"
                                         className="form-control"
                                         name="password"
+                                        placeholder="********"
                                         value={formData.password}
                                         onChange={handleChange}
                                         required
@@ -123,9 +122,10 @@ function CompanyRegister() {
                                     </label>
 
                                     <input
-                                        type="text"
+                                        type="url"
                                         className="form-control"
                                         name="website"
+                                        placeholder="https://company.com"
                                         value={formData.website}
                                         onChange={handleChange}
                                     />
@@ -140,6 +140,7 @@ function CompanyRegister() {
                                         type="text"
                                         className="form-control"
                                         name="location"
+                                        placeholder="Jaipur"
                                         value={formData.location}
                                         onChange={handleChange}
                                     />
@@ -154,9 +155,10 @@ function CompanyRegister() {
                                         className="form-control"
                                         rows="3"
                                         name="description"
+                                        placeholder="Describe your company..."
                                         value={formData.description}
                                         onChange={handleChange}
-                                    ></textarea>
+                                    />
                                 </div>
 
                                 <button

@@ -4,10 +4,43 @@ import API from "../services/api";
 function Jobs() {
 
     const [jobs, setJobs] = useState([]);
+    const [filteredJobs, setFilteredJobs] = useState([]);
+
+    const [search, setSearch] = useState("");
+    const [jobType, setJobType] = useState("");
+    const [location, setLocation] = useState("");
 
     useEffect(() => {
         fetchJobs();
     }, []);
+
+    useEffect(() => {
+
+        let result = jobs;
+
+        // Search by Job Title or Company
+        if (search !== "") {
+            result = result.filter(job =>
+                job.jobTitle.toLowerCase().includes(search.toLowerCase()) ||
+                job.company.companyName.toLowerCase().includes(search.toLowerCase())
+            );
+        }
+
+        // Filter by Job Type
+        if (jobType !== "") {
+            result = result.filter(job => job.jobType === jobType);
+        }
+
+        // Filter by Location
+        if (location !== "") {
+            result = result.filter(job =>
+                job.location.toLowerCase().includes(location.toLowerCase())
+            );
+        }
+
+        setFilteredJobs(result);
+
+    }, [search, jobType, location, jobs]);
 
     const fetchJobs = async () => {
 
@@ -16,6 +49,7 @@ function Jobs() {
             const response = await API.get("/jobs");
 
             setJobs(response.data.jobs);
+            setFilteredJobs(response.data.jobs);
 
         } catch (error) {
 
@@ -62,10 +96,72 @@ function Jobs() {
                 Available Jobs
             </h2>
 
+            {/* Search & Filter */}
+
+            <div className="row mb-4">
+
+                <div className="col-md-4 mb-2">
+
+                    <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Search Job or Company..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+
+                </div>
+
+                <div className="col-md-4 mb-2">
+
+                    <select
+                        className="form-select"
+                        value={jobType}
+                        onChange={(e) => setJobType(e.target.value)}
+                    >
+
+                        <option value="">All Job Types</option>
+
+                        <option value="Full-Time">
+                            Full-Time
+                        </option>
+
+                        <option value="Internship">
+                            Internship
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div className="col-md-4 mb-2">
+
+                    <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Filter by Location"
+                        value={location}
+                        onChange={(e) => setLocation(e.target.value)}
+                    />
+
+                </div>
+
+            </div>
+
+            {filteredJobs.length === 0 && (
+
+                <div className="alert alert-warning text-center">
+
+                    No jobs found 😔
+
+                </div>
+
+            )}
+
             <div className="row">
 
                 {
-                    jobs.map((job) => (
+                    filteredJobs.map((job) => (
 
                         <div
                             className="col-md-6 mb-4"
