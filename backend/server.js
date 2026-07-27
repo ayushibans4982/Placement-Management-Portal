@@ -6,6 +6,7 @@ const connectDB = require("./config/db");
 const studentRoutes = require("./routes/studentRoutes");
 const companyRoutes = require("./routes/companyRoutes");
 const jobRoutes = require("./routes/jobRoutes");
+const applicationRoutes = require("./routes/applicationRoutes");
 // Load Environment Variables
 dotenv.config();
 
@@ -20,7 +21,7 @@ app.use(express.json());
 app.use("/students", studentRoutes);
 app.use("/companies", companyRoutes);
 app.use("/jobs", jobRoutes);
-
+app.use("/applications", applicationRoutes);
 // Default Route
 app.get("/", (req, res) => {
     res.send("🚀 Placement Management Portal API is Running...");

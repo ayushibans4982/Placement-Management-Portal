@@ -166,10 +166,34 @@ const deleteJob = async (req, res) => {
     }
 
 };
+// Get Jobs Posted By Logged In Company
+const getCompanyJobs = async (req, res) => {
+
+    try {
+
+        const jobs = await Job.find({
+            company: req.company.id
+        });
+
+        res.status(200).json({
+            count: jobs.length,
+            jobs
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message
+        });
+
+    }
+
+};
 module.exports = {
     createJob,
     getAllJobs,
     getSingleJob,
     updateJob,
-    deleteJob
+    deleteJob,
+    getCompanyJobs
 };

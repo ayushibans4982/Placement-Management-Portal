@@ -9,11 +9,13 @@ const {
     loginCompany,
     getCompanyProfile,
     updateCompanyProfile,
-    uploadLogo
+    uploadLogo,
+    getAllCompanies
 } = require("../controllers/companyController");
 
 router.post("/register", registerCompany);
 router.post("/login", loginCompany);
+router.get("/", getAllCompanies);
 router.get("/profile", companyAuthMiddleware, getCompanyProfile);
 router.put("/profile", companyAuthMiddleware, updateCompanyProfile);
 router.post("/upload-logo", companyAuthMiddleware, upload.single("logo"), uploadLogo);

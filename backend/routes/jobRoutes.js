@@ -9,13 +9,25 @@ const {
     getAllJobs,
     getSingleJob,
     updateJob,
-    deleteJob
+    deleteJob,
+    getCompanyJobs
 } = require("../controllers/jobController");
 
 router.post(
     "/create",
     companyAuthMiddleware,
     createJob
+);
+router.get(
+    "/",
+    getAllJobs
+);
+
+
+router.get(
+    "/company-jobs",
+    companyAuthMiddleware,
+    getCompanyJobs
 );
 
 router.get(

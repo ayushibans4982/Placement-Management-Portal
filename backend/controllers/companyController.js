@@ -201,10 +201,32 @@ const uploadLogo = async (req, res) => {
     }
 
 };
+// Get All Companies
+const getAllCompanies = async (req, res) => {
+
+    try {
+
+        const companies = await Company.find().select("-password");
+
+        res.status(200).json({
+            count: companies.length,
+            companies
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: error.message
+        });
+
+    }
+
+};
 module.exports = {
     registerCompany,
     loginCompany,
     getCompanyProfile,
     updateCompanyProfile,
-    uploadLogo
+    uploadLogo,
+    getAllCompanies
 };
