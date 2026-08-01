@@ -134,28 +134,101 @@ JWT_SECRET=Your_JWT_Secret
 
 ---
 
-## Screenshots
-## 📸 Screenshots
+## 📸 Project Screenshots
 
-Screenshots will be added after the project is fully completed.
+### Home Page
 
-The following screenshots will be included:
+![Home Page](screenshots/home-page.png)
 
-- 🏠 Home Page
-- 👨‍🎓 Student Login
-- 📝 Student Registration
-- 👤 Student Dashboard
-- 💼 Available Jobs
-- 📄 Student Profile
-- 📋 My Applications
-- 🏢 Company Login
-- 🏢 Company Registration
-- 🏢 Company Dashboard
-- ➕ Post Job
-- 📂 My Jobs
-- 👥 Applicants Page
-- 🏢 Company Profile
-- 🌐 Companies Page
+---
+
+### Student Registration
+
+![Student Login](screenshots/student-registration.png)
+
+---
+
+### Student Login
+
+![Student Login](screenshots/student-login.png)
+
+---
+
+### Student Profile
+
+![Student Profile](screenshots/student-profile.png)
+
+---
+
+### Available Jobs
+
+![Jobs](screenshots/available-jobs.png)
+
+---
+
+### My Applications
+
+![Applications](screenshots/my-applications.png)
+
+---
+
+### Student Dashboard
+
+![Student Dashboard](screenshots/student-dashboard.png)
+
+---
+
+### Company Registration
+
+![Company Registration](screenshots/company-registration.png)
+
+---
+
+### Company Login
+
+![Company Login](screenshots/company-login.png)
+
+---
+
+### Company Profile
+
+![Company Profile](screenshots/company-profile.png)
+
+---
+
+### Posting Job
+
+![Posting Job](screenshots/posting-job.png)
+
+---
+
+### My Jobs
+
+![My Jobs](screenshots/my-jobs.png)
+
+---
+
+### Applicants
+
+![Applicants](screenshots/applicants.png)
+
+---
+
+### Comapny Dashboard
+
+![Company Dashboard](company-dashboard.png)
+
+---
+
+### MongoDB Database
+
+![MongoDB](screenshots/mongo-db.png)
+
+---
+
+### Postman
+
+![Postman](screenshots/postman.png)
 
 ---
 
