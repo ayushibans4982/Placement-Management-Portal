@@ -216,7 +216,7 @@ JWT_SECRET=Your_JWT_Secret
 
 ### Comapny Dashboard
 
-![Company Dashboard](company-dashboard.png)
+![Company Dashboard](screenshots/company-dashboard.png)
 
 ---
 
