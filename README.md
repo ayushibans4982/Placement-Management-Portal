@@ -138,7 +138,7 @@ JWT_SECRET=Your_JWT_Secret
 
 ### Home Page
 
-![Home Page](screenshots/home-page.png)
+![Home Page](screenshots/home.png)
 
 ---
 
